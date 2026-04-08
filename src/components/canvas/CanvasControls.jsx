@@ -1,22 +1,20 @@
 export default function CanvasControls() {
   return (
-    <div className="absolute bottom-6 right-6 flex items-center gap-2 z-30">
-      {/* Zoom Controls */}
-      <div className="flex items-center bg-slate-950/60 backdrop-blur-md rounded-xl p-1 border border-slate-700/20 shadow-xl">
-        <button className="p-2 hover:bg-slate-900/50 rounded-lg transition-colors text-slate-400 hover:text-slate-200 active:scale-95">
-          ➖
+    <div className="absolute bottom-6 right-6 z-30 flex items-center gap-2">
+      <div className="flex items-center rounded-xl border border-slate-300 bg-white/85 p-1 shadow-xl backdrop-blur-md dark:border-slate-700/20 dark:bg-slate-950/60">
+        <button className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 active:scale-95 dark:text-slate-400 dark:hover:bg-slate-900/50 dark:hover:text-slate-200">
+          −
         </button>
-        <span className="px-3 text-xs font-medium text-slate-400 border-x border-slate-700/10">
+        <span className="border-x border-slate-300 px-3 text-xs font-medium text-slate-500 dark:border-slate-700/20 dark:text-slate-400">
           100%
         </span>
-        <button className="p-2 hover:bg-slate-900/50 rounded-lg transition-colors text-slate-400 hover:text-slate-200 active:scale-95">
-          ➕
+        <button className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 active:scale-95 dark:text-slate-400 dark:hover:bg-slate-900/50 dark:hover:text-slate-200">
+          +
         </button>
       </div>
 
-      {/* Fit Screen Button */}
-      <button className="p-3 bg-slate-950/60 backdrop-blur-md rounded-xl border border-slate-700/20 shadow-xl text-slate-400 hover:text-slate-200 transition-colors active:scale-95">
-        📐
+      <button className="rounded-xl border border-slate-300 bg-white/85 p-3 text-slate-500 shadow-xl transition-colors active:scale-95 hover:text-slate-700 dark:border-slate-700/20 dark:bg-slate-950/60 dark:text-slate-400 dark:hover:text-slate-200">
+        ⌗
       </button>
     </div>
   );

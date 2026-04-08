@@ -1,110 +1,103 @@
 export default function HeroSection({ navigate }) {
   return (
-    <section className="relative min-h-screen flex items-center pt-24 overflow-hidden bg-slate-900">
-      {/* Grid Background */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none" style={{
-        backgroundImage: 'radial-gradient(#64748b 0.5px, transparent 0.5px)',
-        backgroundSize: '32px 32px',
-      }}></div>
+    <section className="relative flex min-h-screen items-center overflow-hidden bg-slate-50 pt-24 transition-colors duration-300 dark:bg-slate-950">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-60 dark:opacity-10"
+        style={{
+          backgroundImage: 'radial-gradient(#64748b 0.5px, transparent 0.5px)',
+          backgroundSize: '32px 32px',
+        }}
+      ></div>
 
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-        {/* Left: Content */}
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2">
         <div className="space-y-8">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-600/20">
-            <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3 py-1 shadow-sm dark:border-slate-600/20 dark:bg-slate-800">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-indigo-400"></span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               Version 2.0 Alpha
             </span>
           </div>
 
-          {/* Heading */}
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter text-white leading-[0.9]">
-            Visualize Your Code.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400">
+          <h1 className="text-5xl font-extrabold leading-[0.9] tracking-tighter text-slate-900 dark:text-white md:text-7xl">
+            Visualize Your Code.{` `}
+            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
               Debug Smarter.
-            </span>{' '}
+            </span>{` `}
             <br />
             Build Faster.
           </h1>
 
-          {/* Subheading */}
-          <p className="text-lg text-slate-300 max-w-lg leading-relaxed font-light">
-            A developer-first visual canvas to map logic, debug flows, and design systems — no AI, just clarity. Built for the architectural logic.
+          <p className="max-w-lg text-lg font-light leading-relaxed text-slate-600 dark:text-slate-300">
+            A developer-first visual canvas to map logic, debug flows, and design systems - no AI, just clarity. Built for architectural thinking.
           </p>
 
-          {/* CTA Buttons */}
           <div className="flex flex-wrap gap-4">
             <button
               onClick={() => navigate('/canvas')}
-              className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-8 py-4 rounded-xl font-bold shadow-2xl shadow-indigo-500/30 hover:scale-105 transition-transform duration-300"
+              className="rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-4 font-bold text-white shadow-2xl shadow-indigo-500/30 transition-transform duration-300 hover:scale-105"
             >
               Start Building
             </button>
-            <button className="px-8 py-4 rounded-xl border border-slate-600/40 text-white font-medium hover:bg-slate-800 transition-colors">
+            <button className="rounded-xl border border-slate-300 bg-white px-8 py-4 font-medium text-slate-900 transition-colors hover:bg-slate-100 dark:border-slate-600/40 dark:bg-transparent dark:text-white dark:hover:bg-slate-800">
               View on GitHub
             </button>
           </div>
 
-          {/* Trusted By */}
           <div className="flex items-center gap-6 pt-8 grayscale opacity-50">
-            <span className="text-xs uppercase tracking-widest text-slate-400">Trusted by builders at</span>
+            <span className="text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">Trusted by builders at</span>
             <div className="flex gap-4">
-              <span className="font-bold text-lg">STACK</span>
-              <span className="font-bold text-lg">NODE</span>
-              <span className="font-bold text-lg">FLOW</span>
+              <span className="text-lg font-bold">STACK</span>
+              <span className="text-lg font-bold">NODE</span>
+              <span className="text-lg font-bold">FLOW</span>
             </div>
           </div>
         </div>
 
-        {/* Right: Visual Illustration */}
-        <div className="relative h-[600px] hidden lg:flex items-center justify-center perspective">
-          {/* Background Glow */}
-          <div className="absolute w-[500px] h-[500px] bg-indigo-500/20 blur-3xl rounded-full opacity-40"></div>
+        <div className="perspective relative hidden h-[600px] items-center justify-center lg:flex">
+          <div className="absolute h-[500px] w-[500px] rounded-full bg-indigo-500/20 opacity-40 blur-3xl"></div>
 
-          {/* Floating Nodes */}
-          <div className="relative w-full h-full">
-            {/* Node 1: API (top-left) */}
-            <div className="absolute top-1/4 left-10 p-4 bg-slate-800/80 backdrop-blur-md border border-slate-700/30 rounded-2xl shadow-2xl w-48 animate-bounce hover:scale-105 transition-transform">
-              <div className="flex items-center gap-3 mb-3">
-                <span className="text-indigo-400 text-xl">🔗</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">REST API</span>
+          <div className="relative h-full w-full">
+            <div className="absolute left-10 top-1/4 w-48 rounded-2xl border border-slate-300/70 bg-white/90 p-4 shadow-2xl transition-transform hover:scale-105 dark:border-slate-700/30 dark:bg-slate-800/80">
+              <div className="mb-3 flex items-center gap-3">
+                <span className="text-xl text-indigo-400">↔</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">REST API</span>
               </div>
               <div className="space-y-2">
-                <div className="h-1.5 w-full bg-slate-700/20 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-300/70 dark:bg-slate-700/20">
                   <div className="h-full w-2/3 bg-indigo-400"></div>
                 </div>
-                <div className="h-1.5 w-1/2 bg-slate-700/20 rounded-full"></div>
+                <div className="h-1.5 w-1/2 rounded-full bg-slate-300/70 dark:bg-slate-700/20"></div>
               </div>
             </div>
 
-            {/* Node 2: Database (bottom-right) */}
-            <div className="absolute bottom-1/4 right-10 p-4 bg-slate-800/80 backdrop-blur-md border border-slate-700/30 rounded-2xl shadow-2xl w-52 animate-bounce hover:scale-105 transition-transform" style={{ animationDelay: '0.2s' }}>
-              <div className="flex items-center gap-3 mb-3">
-                <span className="text-cyan-400 text-xl">🗄️</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">PostgreSQL</span>
+            <div
+              className="absolute bottom-1/4 right-10 w-52 rounded-2xl border border-slate-300/70 bg-white/90 p-4 shadow-2xl transition-transform hover:scale-105 dark:border-slate-700/30 dark:bg-slate-800/80"
+              style={{ animationDelay: '0.2s' }}
+            >
+              <div className="mb-3 flex items-center gap-3">
+                <span className="text-xl text-cyan-400">▦</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">PostgreSQL</span>
               </div>
               <div className="flex gap-2">
-                <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center border border-slate-700/20">
-                  <span className="text-slate-400">⚙️</span>
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300/80 bg-slate-100 dark:border-slate-700/20 dark:bg-slate-900">
+                  <span className="text-slate-500 dark:text-slate-400">⚙</span>
                 </div>
                 <div className="flex-1 space-y-1">
-                  <div className="h-2 w-full bg-slate-700/20 rounded-sm"></div>
-                  <div className="h-2 w-3/4 bg-slate-700/20 rounded-sm"></div>
+                  <div className="h-2 w-full rounded-sm bg-slate-300/70 dark:bg-slate-700/20"></div>
+                  <div className="h-2 w-3/4 rounded-sm bg-slate-300/70 dark:bg-slate-700/20"></div>
                 </div>
               </div>
             </div>
 
-            {/* Node 3: Function (center) */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-6 bg-slate-800 border-2 border-indigo-500/50 rounded-3xl shadow-2xl w-64 z-20">
-              <div className="flex justify-between items-center mb-4">
+            <div className="absolute left-1/2 top-1/2 z-20 w-64 -translate-x-1/2 -translate-y-1/2 rounded-3xl border-2 border-indigo-500/50 bg-white p-6 shadow-2xl dark:bg-slate-800">
+              <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-indigo-400 text-xl">⚡</span>
-                  <span className="text-sm font-black uppercase text-slate-100">Process_Data</span>
+                  <span className="text-xl text-indigo-400">⚡</span>
+                  <span className="text-sm font-black uppercase text-slate-900 dark:text-slate-100">Process_Data</span>
                 </div>
-                <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
+                <span className="h-2 w-2 animate-pulse rounded-full bg-red-400"></span>
               </div>
-              <code className="text-[10px] font-mono text-slate-400 block leading-relaxed">
+              <code className="block text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
                 async function main() {'{'}
                 <br />
                 &nbsp;&nbsp;const raw = await API.get();
@@ -115,8 +108,7 @@ export default function HeroSection({ navigate }) {
               </code>
             </div>
 
-            {/* Connecting Lines (SVG) */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-40">
+            <svg className="absolute inset-0 h-full w-full pointer-events-none opacity-40">
               <defs>
                 <linearGradient id="grad1" x1="0%" x2="100%">
                   <stop offset="0%" style={{ stopColor: '#818cf8', stopOpacity: 0 }} />
